@@ -1,0 +1,42 @@
+@model IEnumerable<EmployeeManagement.Models.TBLanasayfa>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Birim</th>
+            <th>Telefon</th>
+            <th>Dec Telefon</th>
+            <th>Faks</th>
+            <th>GSM</th>
+            <th>İşlemler</th> 
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.Name</td>
+                <td>@employee.Unit</td>
+                <td>@employee.Phone</td>
+                <td>@employee.DecPhone</td>
+                <td>@employee.Fax</td>
+                <td>@employee.GSM</td>
+                <td>
+                    <!-- Düzenle butonu (sarı) ve ikon ekleme -->
+                        <a asp-action="Edit" asp-route-id="@employee.Id" class="btn btn-warning">
+                            <i class="fa fa-edit"></i> Düzenle
+                        </a>
+                        
+                        <!-- Sil butonu (kırmızı) ve ikon ekleme -->
+                        <form asp-action="Delete" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@employee.Id" />
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fa fa-trash"></i> Sil
+                            </button>
+                        </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

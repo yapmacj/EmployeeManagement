@@ -1,0 +1,47 @@
+@model EmployeeManagement.Models.TBLanasayfa
+
+@{
+    ViewData["Title"] = "Yeni Çalışan Ekle";
+}
+
+<h1>Yeni Çalışan Ekle</h1>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="Name" class="control-label">İsim</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Unit" class="control-label">Birim</label>
+        <input asp-for="Unit" class="form-control" />
+        <span asp-validation-for="Unit" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Phone" class="control-label">Telefon</label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DecPhone" class="control-label">DEC Telefon</label>
+        <input asp-for="DecPhone" class="form-control" />
+        <span asp-validation-for="DecPhone" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Fax" class="control-label">Faks</label>
+        <input asp-for="Fax" class="form-control" />
+        <span asp-validation-for="Fax" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="GSM" class="control-label">GSM</label>
+        <input asp-for="GSM" class="form-control" />
+        <span asp-validation-for="GSM" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Kaydet" class="btn btn-primary" />
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index">Geri Dön</a>
+</div>

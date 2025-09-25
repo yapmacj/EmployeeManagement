@@ -1,0 +1,105 @@
+﻿@model IEnumerable<EmployeeManagement.Models.TBLanasayfa>
+
+@{
+    ViewData["Title"] = "Çalışanlar Listesi";
+}
+
+<!-- Header kısmı -->
+<header class="d-flex justify-content-between align-items-center p-3 mb-3 border-bottom">
+    <h1 class="mb-0">Çalışanlar Listesi</h1>
+
+    
+</header>
+
+<form id="filterForm" method="get">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-sm">
+            <thead>
+                <tr>
+                    <th>
+                        <input type="text" id="nameFilter" name="nameFilter" placeholder="İsim Filtrele" class="form-control" />
+                    </th>
+                    <th>
+                        <input type="text" id="unitFilter" name="unitFilter" placeholder="Birim Filtrele" class="form-control" />
+                    </th>
+                    <th>
+                        <input type="text" id="phoneFilter" name="phoneFilter" placeholder="Telefon Filtrele" class="form-control" />
+                    </th>
+                    <th>
+                        <input type="text" id="decPhoneFilter" name="decPhoneFilter" placeholder="DEC Telefon Filtrele" class="form-control" />
+                    </th>
+                    <th>
+                        <input type="text" id="faxFilter" name="faxFilter" placeholder="Faks Filtrele" class="form-control" />
+                    </th>
+                    <th>
+                        <input type="text" id="gsmFilter" name="gsmFilter" placeholder="GSM Filtrele" class="form-control" />
+                    </th>
+                </tr>
+                <tr>
+                    <th>İsim</th>
+                    <th>Birim</th>
+                    <th>Telefon</th>
+                    <th>DEC Telefon</th>
+                    <th>Faks</th>
+                    <th>GSM</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var employee in Model)
+                    {
+                        <tr>
+                            <td>@employee.Name</td>
+                            <td>@employee.Unit</td>
+                            <td>@employee.Phone</td>
+                            <td>@employee.DecPhone</td>
+                            <td>@employee.Fax</td>
+                            <td>@employee.GSM</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">Gösterilecek çalışan bulunmamaktadır.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script> <!-- Font Awesome kütüphanesi -->
+    <script>
+        $(document).ready(function () {
+            // Filtreleme işlemi için keyup eventleri
+            $('#nameFilter, #unitFilter, #phoneFilter, #decPhoneFilter, #faxFilter, #gsmFilter').on('keyup', function () {
+                // Formdaki tüm inputların değerlerini alıyoruz
+                var data = {
+                    nameFilter: $('#nameFilter').val(),
+                    unitFilter: $('#unitFilter').val(),
+                    phoneFilter: $('#phoneFilter').val(),
+                    decPhoneFilter: $('#decPhoneFilter').val(),
+                    faxFilter: $('#faxFilter').val(),
+                    gsmFilter: $('#gsmFilter').val()
+                };
+
+                // AJAX ile veriyi filtreleme işlemi
+                $.ajax({
+                    url: '@Url.Action("Filter", "Home")', // Filtreleme action metoduna istek gönderiyoruz
+                    type: 'GET',
+                    data: data,
+                    success: function (response) {
+                        $('#employeeTableBody').html(response); // Kısmi görünümü güncelliyoruz
+                    },
+                    error: function () {
+                        alert("Filtreleme işlemi sırasında bir hata oluştu.");
+                    }
+                });
+            });
+        });
+    </script>
+}
